@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <title>Thyroid Prediction</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css?family=Roboto:400,500,700,900&display=swap');
+
+        body {
+            padding: 100px 0;
+            background: #9eb8d3;
+            width: 100%;
+            height: 100%;
+            font-size: 18px;
+            line-height: 1.5;
+            font-family: 'Roboto', sans-serif;
+            color: #302c2c;
+        }
+
+        .container {
+            max-width: 1230px;
+            width: 100%;
+        }
+
+        h1 {
+            font-weight: 700;
+            font-size: 45px;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .header {
+            margin-bottom: 80px;
+        }
+
+        #description {
+            font-size: 24px;
+        }
+
+        .form-wrap {
+            background: rgba(255, 255, 255, 1);
+            width: 100%;
+            max-width: 850px;
+            padding: 50px;
+            margin: 0 auto;
+            position: relative;
+            border-radius: 10px;
+            box-shadow: 0px 0px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group > label {
+            display: block;
+            font-size: 18px;
+            color: #000000;
+            font-family: bold;
+        }
+
+        .custom-control-label {
+            color: #000000;
+            font-size: 16px;
+        }
+
+        .form-control {
+            height: 50px;
+            background: #ecf0f4;
+            border-color: transparent;
+            padding: 0 15px;
+            font-size: 16px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .form-control:focus {
+            border-color: #00bcd9;
+            box-shadow: 0px 0px 20px rgba(0, 0, 0, .1);
+        }
+
+        textarea.form-control {
+            height: 160px;
+            padding-top: 15px;
+            resize: none;
+        }
+
+        .btn {
+            padding: .657rem .75rem;
+            font-size: 18px;
+            letter-spacing: 0.050em;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .btn-primary {
+            color: #fff;
+            background-color: #00bcd9;
+            border-color: #00bcd9;
+        }
+
+        .btn-primary:hover {
+            color: #00bcd9;
+            background-color: #ffffff;
+            border-color: #00bcd9;
+            box-shadow: 0px 0px 20px rgba(0, 0, 0, .1);
+        }
+
+        .btn-primary:focus, .btn-primary.focus {
+            color: #00bcd9;
+            background-color: #ffffff;
+            border-color: #00bcd9;
+            box-shadow: 0px 0px 20px rgba(0, 0, 0, .1);
+        }
+
+        .btn-primary:not(:disabled):not(.disabled):active, .btn-primary:not(:disabled):not(.disabled).active,
+        .show > .btn-primary.dropdown-toggle {
+            color: #00bcd9;
+            background-color: #ffffff;
+            border-color: #00bcd9;
+        }
+
+        .btn-primary:not(:disabled):not(.disabled):active:focus, .btn-primary:not(:disabled):not(.disabled).active:focus,
+        .show > .btn-primary.dropdown-toggle:focus {
+            box-shadow: 0px 0px 20px rgba(0, 0, 0, .1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 id="title" class="text-center">Thyroid Prediction Using Machine Learning</h1>
+            <p id="description" class="text-center">
+                Healthcare providers may run several blood tests to determine thyroid function. The two most common tests check your TSH (thyroid-stimulating hormone) and T4 or free T4 (thyroxine) levels. Providers may also recommend a full thyroid blood test panel.
+            </p>
+        </header>
+        <div class="form-wrap">
+            <form id="survey-form" method="post">
+                {% csrf_token %}
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label id="name-label" for="name">Age</label>
+                            <input type="text" name="Age" id="name" placeholder="Enter your age" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label id="email-label" for="name">Gender</label>
+                            <select type="text" name="Gender" id="email" placeholder="Enter your Gender" class="form-control" required>
+                                <option value="0">Female</option>
+                                <option value="1">Male</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label id="email-label" for="email">Hx Radiothreapy</label>
+                            <select type="text" name="Hx_Radiothreapy" id="email" placeholder="Enter your Hx Radiothreapy" class="form-control" required>
+                                <option value="0">NO</option>
+                                <option value="1">YES</option>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- <div class="col-md-6">
+                        <div class="form-group">
+                            <label id="email-label" for="email">Thyroid Function</label>
+                            <select type="text" name="Thyroid_Function" id="email" placeholder="Enter your Thyroid Function" class="form-control" required>
+                                <option value="0">Clinical Hyperthyroidism</option>
+                                <option value="1">Clinical Hypothyroidism</option>
+                                <option value="2">Euthyroid</option>
+                                <option value="3">Subclinical Hyperthyroidism</option>
+                                <option value="4">Subclinical Hypothyroidism</option>
+                            </select>
+                        </div>
+                    </div> -->
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label id="email-label" for="email">Physical Examination</label>
+                            <select type="text" name="Physical_Examination" id="email" placeholder="Enter your Physical Examination" class="form-control" required>
+                                <option value="0">Diffuse goiter</option>
+                                <option value="1">Multinodular goiter</option>
+                                <option value="2">Normal</option>
+                                <option value="3">Single nodular goiter-left</option>
+                                <option value="4">Single nodular goiter-right</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label id="email-label" for="email">Adenopathy</label>
+                            <select type="text" name="Adenopathy" id="email" placeholder="Enter your Adenopathy" class="form-control" required>
+                                <option value="0">Bilateral</option>
+                                <option value="1">Extensive</option>
+                                <option value="2">Left</option>
+                                <option value="3">No</option>
+                                <option value="4">Posterior</option>
+                                <option value="5">Right</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label id="email-label" for="email">Pathology</label>
+                            <select type="text" name="Pathology" id="email" placeholder="Enter your Pathology" class="form-control" required>
+                                <option value="0">Follicular</option>
+                                <option value="1">Hurthel cell</option>
+                                <option value="2">Micropapillary</option>
+                                <option value="3">Papillary</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label id="email-label" for="email">Focality</label>
+                            <select type="text" name="Focality" id="email" placeholder="Enter your Focality" class="form-control" required>
+                                <option value="0">Multi-Focal</option>
+                                <option value="1">Uni-Focal</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label id="email-label" for="email">Response</label>
+                            <select type="text" name="Response" id="email" placeholder="Enter your Response" class="form-control" required>
+                                <option value="0">Biochemical Incomplete</option>
+                                <option value="1">Excellent</option>
+                                <option value="2">Indeterminate</option>
+                                <option value="3">Structural Incomplete</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label id="email-label" for="email">Recurred</label>
+                            <select type="text" name="Recurred" id="email" placeholder="Enter your Recurred" class="form-control" required>
+                                <option value="0">NO</option>
+                                <option value="1">YES</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label id="email-label" for="name">T3 measured</label>
+                            <select type="text" name="T3_measured" id="email" placeholder="Enter your T3_measured" class="form-control" required>
+                                <option value="0">NO</option>
+                                <option value="1">YES</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label id="name-label" for="name">T3</label>
+                        <input type="text" name="T3" id="name" placeholder="Enter your T3" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label id="email-label" for="name">TT4 measured</label>
+                            <select type="text" name="TT4_measured" id="email" placeholder="Enter your TT4_measured" class="form-control" required>
+                                <option value="0">NO</option>
+                                <option value="1">YES</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label id="name-label" for="name">TT4</label>
+                        <input type="text" name="TT4" id="name" placeholder="Enter your TT4" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label id="name-label" for="name">TSH</label>
+                        <input type="text" name="TSH" id="name" placeholder="Enter your TSH" class="form-control" required>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <button type="submit" id="submit" class="btn btn-primary btn-block">Submit Survey</button>
+                    </div>
+                </div>
+            </form>
+            <center><h1 style="color:lightgreen;">{{ prediction_text }}</h1></center>
+        </div>
+    </div>
+</body>
+</html>

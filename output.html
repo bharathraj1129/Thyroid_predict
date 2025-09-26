@@ -1,0 +1,385 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+
+
+
+
+
+
+<body>
+
+
+
+
+
+<style>
+  
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+            font-family: 'Open Sans', Arial, sans-serif;
+            background-color: #e9ecef;
+            margin: 0;
+            padding: 0;
+        }
+        .app-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .dashboard {
+            background-color: #343a40;
+            color: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .dashboard h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+        .location {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .city {
+            font-size: 36px;
+            font-weight: bold;
+            color: #007bff;
+        }
+        .current {
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+        }
+        .temp {
+            font-size: 30px;
+            font-weight: bold;
+            color: #343a40;
+            margin-bottom: 15px;
+        }
+        .weather {
+            font-size: 18px;
+            color: #495057;
+        }
+        .thyroid-info {
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .thyroid-info h2 {
+            font-size: 26px;
+            color: #007bff;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .thyroid-info p {
+            font-size: 18px;
+            color: #495057;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        .thyroid-info ul {
+            list-style-type: disc;
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+        .thyroid-info ul li {
+            font-size: 18px;
+            color: #495057;
+            margin-bottom: 10px;
+        }
+</style>
+  
+{% if prediction_text == 'THE NONE OF DISEASE MIGHT OCCUR IN THESE CONDITION' %}
+<div class="app-wrap">
+  <div class="dashboard">
+      <h1>None of Thyroid Disease Dashboard</h1>
+  </div>
+
+  <main>
+      <section class="location">
+          <div class="city">Thyroid Healthy</div>
+      </section><br><br><br><br><br>
+      
+      <div class="current">
+          <div class="temp">Understanding Thyroid Disease</div>
+          <div class="weather">Thyroid disease occurs when the thyroid gland produces too much or too little of the thyroid hormones, leading to conditions like hypothyroidism or hyperthyroidism.</div>
+      </div>
+
+      <div class="thyroid-info">
+          <h2>Prevention & Precautions</h2>
+          <ul>
+              <li>Maintain a healthy diet rich in iodine, as it is crucial for thyroid function. Avoid excessive intake of soy products and cruciferous vegetables.</li>
+              <li>Regularly monitor your thyroid function, especially if you have a family history of thyroid disease.</li>
+              <li>Avoid exposure to radiation, particularly in the neck area, as it can increase the risk of thyroid disorders.</li>
+              <li>Stay informed about the symptoms of thyroid disease, such as weight changes, fatigue, and mood swings, and consult a healthcare provider if they occur.</li>
+          </ul>
+          
+          <h2>Details</h2>
+          <p>The thyroid gland, located at the base of the neck, is responsible for producing hormones that regulate metabolism. Thyroid disorders can disrupt this balance, leading to various health issues. Common thyroid diseases include:</p>
+          <ul>
+              <li><strong>Hypothyroidism:</strong> A condition where the thyroid gland does not produce enough hormones, leading to symptoms like fatigue, weight gain, and depression.</li>
+              <li><strong>Hyperthyroidism:</strong> A condition where the thyroid gland produces too much hormone, causing symptoms like weight loss, rapid heartbeat, and anxiety.</li>
+              <li><strong>Goiter:</strong> An enlargement of the thyroid gland, which may cause visible swelling in the neck.</li>
+              <li><strong>Thyroid Cancer:</strong> A type of cancer that originates in the thyroid gland, often detected as a lump in the neck.</li>
+          </ul>
+      </div>
+  </main>
+</div>
+
+
+{% elif prediction_text == 'THE EUTHYROIDISM OF THYROID DISEASE MIGHT OCCUR IN THESE CONDITION' %}
+<div class="app-wrap">
+  <div class="dashboard">
+      <h1>Euthyroidism of Thyroid Disease Dashboard</h1>
+  </div>
+
+  <main>
+      <section class="location">
+          <div class="city">Euthyroid State</div>
+      </section><br><br><br><br><br>
+      
+      <div class="current">
+          <div class="temp">Understanding Euthyroidism</div>
+          <div class="weather">Euthyroidism refers to a normal thyroid function where the thyroid gland is producing hormones at optimal levels. This state is often the goal for individuals undergoing treatment for thyroid disorders to achieve a balance in hormone levels.</div>
+      </div>
+
+      <div class="thyroid-info">
+          <h2>Prevention & Precautions</h2>
+          <ul>
+              <li>Maintain regular check-ups with a healthcare provider to monitor thyroid function, especially if you have a history of thyroid disease.</li>
+              <li>Ensure a balanced diet with adequate iodine and other essential nutrients to support thyroid health.</li>
+              <li>Follow your healthcare provider's recommendations if you are undergoing thyroid treatment to maintain euthyroid status.</li>
+              <li>Avoid self-medication and ensure any thyroid medication is taken as prescribed to prevent fluctuations in thyroid hormone levels.</li>
+          </ul>
+          
+          <h2>Treatment</h2>
+          <p>For individuals with thyroid disorders, achieving and maintaining a euthyroid state typically involves the following treatments:</p>
+          <ul>
+              <li><strong>Medication:</strong> Thyroid hormone replacement therapy (e.g., levothyroxine) for hypothyroidism or antithyroid medications for hyperthyroidism.</li>
+              <li><strong>Regular Monitoring:</strong> Periodic blood tests to ensure thyroid hormone levels are within the normal range.</li>
+              <li><strong>Lifestyle Adjustments:</strong> Dietary changes and lifestyle modifications as recommended by healthcare providers.</li>
+              <li><strong>Surgery or Radioactive Iodine Therapy:</strong> In some cases, surgical intervention or radioactive iodine therapy may be necessary to manage thyroid disorders.</li>
+          </ul>
+
+          <h2>Causes</h2>
+          <p>Euthyroidism is a state of normal thyroid function, so it is not caused by any specific factors. However, achieving euthyroidism from a state of thyroid dysfunction involves addressing the underlying causes of thyroid disorders, which may include:</p>
+          <ul>
+              <li><strong>Autoimmune Conditions:</strong> Conditions like Hashimoto's thyroiditis or Graves' disease can lead to thyroid dysfunction.</li>
+              <li><strong>Deficiency or Excess of Iodine:</strong> Iodine imbalance can impact thyroid hormone production.</li>
+              <li><strong>Medications:</strong> Certain medications can affect thyroid function and need careful management.</li>
+              <li><strong>Radiation Exposure:</strong> Exposure to radiation, particularly in the neck area, can affect thyroid health.</li>
+          </ul>
+
+          <h2>Effects</h2>
+          <p>Maintaining a euthyroid state is crucial for overall health and well-being. Effects of achieving euthyroidism include:</p>
+          <ul>
+              <li><strong>Improved Energy Levels:</strong> Balanced thyroid hormones contribute to normal energy levels and reduce fatigue.</li>
+              <li><strong>Stable Weight:</strong> Proper thyroid function helps maintain a stable weight and prevents weight fluctuations.</li>
+              <li><strong>Normal Mood and Cognitive Function:</strong> Adequate thyroid hormone levels support normal mood and cognitive functions.</li>
+              <li><strong>Enhanced Metabolism:</strong> A well-functioning thyroid supports a healthy metabolism and overall bodily functions.</li>
+          </ul>
+      </div>
+  </main>
+</div>
+
+  {% elif prediction_text == 'THE  HYPOTHYROIDISM OF THYROID DISEASE MIGHT OCCUR IN THESE CONDITION' %}
+  <div class="app-wrap">
+    <div class="dashboard">
+        <h1>Hypothyroidism Prediction Dashboard</h1>
+    </div>
+  
+    <main>
+        <section class="location">
+            <div class="city">Thyroid Health Insights</div>
+        </section><br><br><br><br><br>
+        
+        <div class="current">
+            <div class="temp">Understanding Hypothyroidism</div>
+            <div class="weather">Hypothyroidism is a condition where the thyroid gland does not produce enough thyroid hormones, leading to a slowdown in metabolism and various health issues.</div>
+        </div>
+  
+        <div class="hypothyroidism-info">
+            <h2>Prevention & Precautions</h2>
+            <ul>
+                <li>Ensure adequate iodine intake through a balanced diet or supplements if recommended by your healthcare provider.</li>
+                <li>Regularly monitor thyroid function with your doctor, especially if you have a family history of thyroid disorders.</li>
+                <li>Avoid excessive consumption of soy products and cruciferous vegetables, as they can interfere with thyroid function in large amounts.</li>
+                <li>Be cautious with medications and supplements, as some may affect thyroid hormone levels. Always consult your doctor before starting any new medication or supplement.</li>
+            </ul>
+  
+            <h2>Treatment Options</h2>
+            <p>The primary treatment for hypothyroidism involves hormone replacement therapy to normalize thyroid hormone levels:</p>
+            <ul>
+                <li><strong>Levothyroxine:</strong> A synthetic thyroid hormone that replaces the deficient hormone in the body. It is typically taken orally and requires regular monitoring and dosage adjustments by your doctor.</li>
+                <li><strong>Regular Monitoring:</strong> Blood tests are used to monitor thyroid hormone levels and ensure the effectiveness of the treatment. Dosage adjustments may be necessary based on these tests.</li>
+                <li><strong>Dietary Adjustments:</strong> Incorporate foods that support thyroid health, such as those rich in iodine, selenium, and zinc. Avoid goitrogens in excess.</li>
+            </ul>
+  
+            <h2>Causes of Hypothyroidism</h2>
+            <ul>
+                <li><strong>Autoimmune Disease:</strong> Hashimoto's thyroiditis is the most common cause, where the immune system attacks the thyroid gland.</li>
+                <li><strong>Thyroid Surgery:</strong> Partial or complete removal of the thyroid gland can lead to hypothyroidism.</li>
+                <li><strong>Radiation Therapy:</strong> Radiation treatment for cancers in the head or neck area can damage the thyroid gland.</li>
+                <li><strong>Medications:</strong> Certain medications, such as lithium, can interfere with thyroid hormone production.</li>
+            </ul>
+  
+            <h2>Effects of Hypothyroidism</h2>
+            <p>Untreated hypothyroidism can lead to various health issues, including:</p>
+            <ul>
+                <li><strong>Weight Gain:</strong> A slower metabolism can lead to weight gain and difficulty losing weight.</li>
+                <li><strong>Fatigue:</strong> Persistent tiredness and lack of energy are common symptoms.</li>
+                <li><strong>Depression:</strong> Low thyroid hormone levels can affect mood and mental health.</li>
+                <li><strong>Heart Problems:</strong> Increased cholesterol levels and potential heart issues due to slowed metabolism.</li>
+                <li><strong>Memory Issues:</strong> Difficulty with concentration and memory can occur.</li>
+                <li><strong>Cold Sensitivity:</strong> Increased sensitivity to cold temperatures and feeling colder than usual.</li>
+            </ul>
+        </div>
+    </main>
+  </div>
+  
+    {% elif prediction_text == 'THE HYPERTHYROIDISM OF THYROID DISEASE MIGHT OCCUR IN THESE CONDITION' %}
+    <div class="app-wrap">
+      <div class="dashboard">
+          <h1>Thyroid Disease Dashboard</h1>
+      </div>
+    
+      <main>
+          <section class="location">
+              <div class="city">Thyroid </div>
+          </section><br><br><br><br><br>
+          
+          <div class="current">
+              <div class="temp">Understanding Thyroid Disease</div>
+              <div class="weather">Thyroid disease occurs when the thyroid gland produces too much or too little of the thyroid hormones, leading to conditions like hypothyroidism or hyperthyroidism.</div>
+          </div>
+    
+          <div class="thyroid-info">
+              <h2>Stage 3 Hypothyroidism</h2>
+              <p>Stage 3 Hypothyroidism is a more advanced form of hypothyroidism where the thyroid gland has significantly reduced hormone production, impacting various bodily functions.</p>
+              
+              <h3>Causes</h3>
+              <ul>
+                  <li>Autoimmune disorders (e.g., Hashimoto's thyroiditis) where the immune system attacks the thyroid gland.</li>
+                  <li>Iodine deficiency, which is crucial for thyroid hormone production.</li>
+                  <li>Thyroid surgery or radiation therapy that affects thyroid function.</li>
+                  <li>Certain medications that interfere with thyroid hormone production.</li>
+              </ul>
+              
+              <h3>Effects</h3>
+              <ul>
+                  <li>Severe fatigue and weakness.</li>
+                  <li>Significant weight gain and difficulty losing weight.</li>
+                  <li>Cold intolerance and dry skin.</li>
+                  <li>Severe depression and mood swings.</li>
+                  <li>Constipation and digestive issues.</li>
+                  <li>Bradycardia (slow heart rate) and potential cardiovascular problems.</li>
+              </ul>
+              
+              <h3>Treatment</h3>
+              <ul>
+                  <li>Thyroid hormone replacement therapy with synthetic hormones (e.g., levothyroxine) to normalize hormone levels.</li>
+                  <li>Regular monitoring of thyroid function through blood tests to adjust medication dosages.</li>
+                  <li>Dietary adjustments to ensure adequate iodine intake and avoid foods that interfere with thyroid function.</li>
+                  <li>Management of symptoms through lifestyle changes, such as regular exercise and mental health support.</li>
+              </ul>
+              
+              <h3>Prevention & Precautions</h3>
+              <ul>
+                  <li>Maintain a healthy diet with adequate iodine levels. Consult with a healthcare provider for any dietary concerns.</li>
+                  <li>Regularly monitor thyroid function, especially if there is a family history of thyroid disorders.</li>
+                  <li>Avoid exposure to excessive radiation, especially in the neck area.</li>
+                  <li>Be aware of and promptly address any symptoms of thyroid dysfunction.</li>
+              </ul>
+          </div>
+      </main>
+    </div>
+    
+
+  {% elif prediction_text == 'THE  THYRIOD NODULES  OF THYROID DISEASE MIGHT OCCUR IN THESE CONDITION' %}
+  <div class="app-wrap">
+    <div class="dashboard">
+        <h1>Thyroid Nodules Prediction Dashboard</h1>
+    </div>
+  
+    <main>
+        <section class="location">
+            <div class="city">Thyroid </div>
+        </section><br><br><br><br><br>
+        
+        <div class="current">
+            <div class="temp">Understanding Thyroid Nodules</div>
+            <div class="weather">Thyroid nodules are abnormal growths within the thyroid gland. While most nodules are benign, some can be cancerous. Understanding and monitoring thyroid nodules is crucial for early detection and effective treatment.</div>
+        </div>
+  
+        <div class="thyroid-info">
+            <h2>Prevention & Precautions</h2>
+            <ul>
+                <li>Maintain a diet rich in iodine and selenium, which supports thyroid health. Avoid excessive intake of goitrogens (substances that interfere with thyroid function) found in certain vegetables like broccoli and cabbage.</li>
+                <li>Regularly undergo thyroid screenings, especially if you have a family history of thyroid conditions or exhibit symptoms like neck swelling or voice changes.</li>
+                <li>Limit exposure to radiation, particularly in the neck area, to reduce the risk of developing thyroid nodules.</li>
+                <li>Stay informed about symptoms related to thyroid nodules, such as a lump in the neck, difficulty swallowing, or persistent cough, and consult a healthcare provider if you notice these signs.</li>
+            </ul>
+            
+            <h2>Treatment</h2>
+            <p>Treatment for thyroid nodules varies depending on the nature of the nodule (benign or malignant) and symptoms. Common treatments include:</p>
+            <ul>
+                <li><strong>Monitoring:</strong> If the nodule is benign and not causing symptoms, regular monitoring with periodic ultrasounds may be sufficient.</li>
+                <li><strong>Medication:</strong> Hormone therapy may be used to manage nodules that are affecting thyroid function.</li>
+                <li><strong>Surgery:</strong> Surgical removal of the nodule or part of the thyroid gland may be recommended if the nodule is large, symptomatic, or suspected to be cancerous.</li>
+                <li><strong>Radioactive Iodine Therapy:</strong> Used to treat hyperthyroidism caused by nodules producing excess thyroid hormones.</li>
+            </ul>
+            
+            <h2>Causes</h2>
+            <p>Thyroid nodules can develop for various reasons, including:</p>
+            <ul>
+                <li><strong>Iodine Deficiency:</strong> Lack of iodine in the diet can lead to thyroid enlargement and nodules.</li>
+                <li><strong>Genetic Factors:</strong> Family history of thyroid disease may increase the likelihood of developing nodules.</li>
+                <li><strong>Hormonal Changes:</strong> Changes in thyroid hormone levels, particularly during pregnancy or menopause, can contribute to nodule formation.</li>
+                <li><strong>Inflammation:</strong> Chronic inflammation of the thyroid gland (thyroiditis) can lead to the development of nodules.</li>
+            </ul>
+  
+            <h2>Effects</h2>
+            <p>Thyroid nodules may have various effects on health, including:</p>
+            <ul>
+                <li><strong>Swelling:</strong> Visible or palpable lumps in the neck can cause cosmetic concerns and discomfort.</li>
+                <li><strong>Dysphagia:</strong> Difficulty swallowing may occur if a nodule grows large enough to press on the esophagus.</li>
+                <li><strong>Hyperthyroidism:</strong> Some nodules produce excess thyroid hormones, leading to symptoms such as weight loss, anxiety, and rapid heartbeat.</li>
+                <li><strong>Hypothyroidism:</strong> Other nodules may impair thyroid hormone production, resulting in symptoms like fatigue, weight gain, and depression.</li>
+                <li><strong>Cancer Risk:</strong> Though most nodules are benign, a small percentage may be cancerous, necessitating prompt evaluation and treatment.</li>
+            </ul>
+        </div>
+    </main>
+  </div>
+  
+
+
+
+  
+  
+
+{% endif %}
+
+</body>
+</html>     
+        
+
+
